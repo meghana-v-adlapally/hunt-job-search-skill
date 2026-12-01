@@ -18,7 +18,9 @@ Also use this skill when the user names a company another way ("sweep Datadog", 
 
 ## Your data
 
-This skill reads five files the user keeps up to date. Look for them in this order: the user's memory (if your environment has memory), a `job-hunt/` folder in the working directory, then files attached to the chat. If a required file is missing, say which one and point to `templates/` in this repo.
+This skill works in any AI tool. It reads five files the user keeps up to date. Look for them in this order: a `job-hunt/` folder in the working directory, files attached to the chat, then the user's saved memory if your tool has one. If a required file is missing, say which one and point to `templates/` in this repo.
+
+**Requirements:** you need web access (search, plus a browser or page fetch) to read careers sites. If you have none, say so and ask the user to paste the postings.
 
 | File | What it holds | Required |
 |---|---|---|
@@ -100,5 +102,7 @@ If the user has a contact at the company, draft a short blurb the contact can pa
 ## Step 5: Log and finish
 
 1. **Update `registry.md`:** add every role tailored this run under its company, as `Role [job ID] (date; referral or cold)`. Always record the job ID. Don't add roles the user dropped.
+   - If you can edit the file directly, do it and say so.
+   - If you can't (for example, in a chat app with attached files), end the run with the **complete updated registry** in one code block and tell the user to replace their `registry.md` with it. Otherwise the next run won't know about these roles.
 2. Give a one-line tracker entry per role: `Company | Role | Job ID | Date | referral/cold | ATS ~NN`. If `tracker.md` exists, append it there.
 3. **End with the apply links:** a numbered list, one per role, as `Role [job ID]: link`. Use the posting's own apply URL, and check that each link opens the right posting.
